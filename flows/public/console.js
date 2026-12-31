@@ -9,7 +9,7 @@ const gameStatus = document.querySelector("#gameStatus");
 const message = document.querySelector("#message");
 const clockPlay = document.querySelector("#clockPlay");
 const clockPause = document.querySelector("#clockPause");
-const clockStop = document.querySelector("#clockStop");
+const clockReset = document.querySelector("#clockReset");
 let timerStatus = "ready";
 let messageTimeout;
 
@@ -51,7 +51,7 @@ function renderTimer(state) {
   clockPlay.setAttribute("aria-label", state.status === "paused" ? "Resume timer" : "Start timer");
   clockPlay.title = state.status === "paused" ? "Resume timer" : "Start timer";
   clockPause.disabled = state.status !== "running";
-  clockStop.disabled = state.status === "ready";
+  clockReset.disabled = false;
   const duration = document.querySelector("#duration");
   if (document.activeElement !== duration) duration.value = Math.round(state.durationSeconds / 60);
 }
@@ -75,6 +75,7 @@ async function refreshState() {
 async function control(body) {
   const state = await request("/api/control", { method: "POST", body: JSON.stringify(body) });
   if (body.action === "hint") hintsController.recordLocallySentHint(state);
+  if (body.action === "reset") hintsController.clearLocallySentHints();
   renderState(state);
   showMessage("Command sent.");
 }
@@ -82,7 +83,11 @@ async function control(body) {
 document.querySelectorAll("[data-action]").forEach((button) => {
   button.addEventListener("click", async () => {
     try {
-      await control({ action: button.dataset.action });
+      const action = button.dataset.action;
+      await control({ action });
+      if (action === "reset" && await storyScenesController.resetCarousel()) {
+        showMessage("Game reset; carousel returned to its first asset.");
+      }
     } catch (error) {
       showMessage(error.message);
     }

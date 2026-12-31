@@ -6,13 +6,13 @@ The starter story is set in a North Pole toy factory on Christmas Eve. Players a
 
 ## What it includes
 
-- **Command console:** Start, pause, reset, and configure the game timer; send and manage hints; select story videos and room backgrounds; and play media in the room.
+- **Command console:** Start, pause, reset, and configure the game timer; send and manage hints; configure an ordered story and room-scene carousel; and play media in the room.
 - **Room display:** Shows the countdown and current hint, plays room media, and lets the room operator configure the camera, microphone, and sound.
 - **Live room stream:** The browsers exchange connection setup messages through Node-RED, then stream camera and microphone media directly between each other using WebRTC.
 - **Node-RED flow:** Serves the browser clients, manages game state, and exposes the API used by both pages.
 - **Media and story references:** Includes organized audio, video, and image folders along with setup and story documentation.
 
-Game state and signaling queues are held in memory and reset when Node-RED restarts. Saved hint-library entries, story-video assignments, and scene presets are stored in the command browser's local storage. The camera/microphone stream is peer-to-peer and is not recorded.
+Game state and signaling queues are held in memory and reset when Node-RED restarts. Saved hint-library entries, story-asset assignments, and scene presets are stored in the command browser's local storage. The camera/microphone stream is peer-to-peer and is not recorded.
 
 ## Repository layout
 

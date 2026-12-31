@@ -10,7 +10,8 @@ export function createRoomStreamController({ request, showMessage }) {
   function renderRemoteAudioControl() {
     const enabled = Boolean(roomVideo.srcObject) && !roomVideo.muted;
     remoteAudioButton.disabled = !roomVideo.srcObject;
-    remoteAudioButton.textContent = enabled ? "Disable remote audio" : "Enable remote audio";
+    remoteAudioButton.setAttribute("aria-label", enabled ? "Disable remote audio" : "Enable remote audio");
+    remoteAudioButton.title = enabled ? "Disable remote audio" : "Enable remote audio";
     remoteAudioButton.setAttribute("aria-pressed", String(enabled));
   }
 

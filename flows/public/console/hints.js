@@ -260,6 +260,9 @@ export function createHintsController({ control, showMessage }) {
 
   function renderHintHistory(state) {
     const history = Array.isArray(state.hintHistory) ? [...state.hintHistory] : [];
+    if (!state.hint && history.length === 0 && state.mediaCommand?.action === "stop") {
+      clearLocallySentHints();
+    }
     for (const entry of locallySentHints) {
       if (!history.some((serverEntry) => serverEntry.revision === entry.revision && serverEntry.text === entry.text)) {
         history.push(entry);
@@ -375,6 +378,10 @@ export function createHintsController({ control, showMessage }) {
     if (locallySentHints.length > 50) locallySentHints.shift();
   }
 
+  function clearLocallySentHints() {
+    locallySentHints = [];
+  }
+
   function setSoundEffectsLoading() {
     hintSoundStatus.textContent = "Loading sound effects...";
   }
@@ -396,6 +403,7 @@ export function createHintsController({ control, showMessage }) {
 
   return {
     recordLocallySentHint,
+    clearLocallySentHints,
     render: renderHintHistory,
     setSoundEffects,
     setSoundEffectsError,

@@ -31,6 +31,7 @@ export function createMediaController({ request, control, refreshState, showMess
     currentMediaPlayback = playback;
     currentMediaCommand = command;
     const isCurrentPlayback = Boolean(playback && command && playback.commandId === command.id);
+    const isStoryVideo = playback?.presentation === "story" || command?.presentation === "story";
     if (!command) {
       mediaPlaybackStatus.textContent = "No room media has played yet.";
       mediaTimeline.max = "0";
@@ -58,7 +59,7 @@ export function createMediaController({ request, control, refreshState, showMess
       }
       mediaTimeline.disabled = true;
       pauseMediaButton.disabled = true;
-      stopMediaButton.disabled = command.action === "stop";
+      stopMediaButton.disabled = isStoryVideo || command.action === "stop";
     } else {
       const statusLabels = {
         pending: "Loading",
@@ -84,13 +85,16 @@ export function createMediaController({ request, control, refreshState, showMess
         mediaTimeline.value = String(currentTime);
         mediaTime.textContent = `${formatTime(currentTime)} / ${formatTime(duration)}`;
       }
-      mediaTimeline.disabled = duration === 0 || !["playing", "looping", "paused"].includes(playback.status);
-      mediaPlaybackStatus.textContent = `${label}: ${filename}`;
-      pauseMediaButton.disabled = !["playing", "looping"].includes(playback.status);
-      stopMediaButton.disabled = ["stopping", "stopped", "finished", "error"].includes(playback.status);
+      mediaTimeline.disabled = isStoryVideo || duration === 0 || !["playing", "looping", "paused"].includes(playback.status);
+      mediaPlaybackStatus.textContent = isStoryVideo
+        ? `Story carousel video ${label.toLowerCase()}: ${filename}. Use its carousel card to pause or resume.`
+        : `${label}: ${filename}`;
+      pauseMediaButton.disabled = isStoryVideo || !["playing", "looping"].includes(playback.status);
+      stopMediaButton.disabled = isStoryVideo || ["stopping", "stopped", "finished", "error"].includes(playback.status);
     }
 
     const canResume = isCurrentPlayback
+      && !isStoryVideo
       && playback.status === "paused"
       && playback.filename === mediaFilename.value
       && playback.type === mediaType.value;
@@ -126,6 +130,7 @@ export function createMediaController({ request, control, refreshState, showMess
       const resumesCurrent = currentMediaPlayback
         && currentMediaCommand
         && currentMediaPlayback.commandId === currentMediaCommand.id
+        && currentMediaPlayback.presentation !== "story"
         && currentMediaPlayback.status === "paused"
         && currentMediaPlayback.filename === mediaFilename.value
         && currentMediaPlayback.type === mediaType.value;

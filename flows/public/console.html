@@ -14,8 +14,7 @@
       grid-template-columns: minmax(280px, 0.85fr) minmax(520px, 1.8fr);
       grid-template-areas:
         "clock camera"
-        "story camera"
-        "media media"
+        "media camera"
         "hints hints";
     }
     section { background: #1b2430; border: 1px solid #334154; border-radius: 12px; padding: 18px; }
@@ -38,7 +37,7 @@
     .icon-button { align-items: center; border-radius: 50%; display: inline-flex; height: 40px; justify-content: center; padding: 0; width: 40px; }
     .icon-button svg { fill: currentColor; height: 18px; width: 18px; }
     .icon-button:focus-visible { outline: 3px solid #ffd18b; outline-offset: 2px; }
-    #clockStop { background: #8a3c36; }
+    #clockReset { background: #8a3c36; }
     #durationForm { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     #durationForm label { align-items: center; display: flex; gap: 8px; margin: 0; }
     #durationForm input { width: 70px; }
@@ -52,15 +51,59 @@
     .media-timeline { display: grid; flex: 1; grid-template-columns: 1fr auto; gap: 4px 10px; min-width: 0; }
     #mediaTimeline { grid-column: 1 / -1; margin: 0; padding: 0; width: 100%; }
     #mediaTime { color: #adc1d5; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .story-settings { background: #151d27; border: 1px solid #334154; border-radius: 8px; margin-top: 12px; padding: 14px; }
+    .story-settings { border-top: 1px solid #334154; margin-top: 16px; padding: 14px 0 0; }
     .story-settings h3 { margin: 0 0 8px; }
-    .story-settings label { margin: 8px 0; }
+    .story-settings label { display: grid; gap: 6px; margin: 10px 0 14px; }
+    .story-settings .inline-label { align-items: center; display: flex; gap: 8px; }
     .story-settings select, .story-settings input { width: 100%; }
-    .story-actions { display: flex; flex-wrap: wrap; gap: 4px; }
-    .story-actions button { margin: 0; }
-    #deleteScene { background: #8a3c36; }
+    #autoAdvanceVideos { margin: 0 8px 0 0; width: auto; }
+    #storySceneDialog { background: #1b2430; border: 1px solid #64758c; border-radius: 12px; color: inherit; max-height: 90vh; max-width: min(760px, calc(100% - 32px)); overflow-y: auto; padding: 20px; width: 100%; }
+    #storySceneDialog::backdrop { background: rgb(0 0 0 / 70%); }
+    #storySection { background: transparent; border: 0; border-radius: 0; padding: 0; }
+    .dialog-heading { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
+    .dialog-heading h2 { margin: 0; }
+    .dialog-heading button { margin: 0; }
+    .carousel-heading { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
+    .carousel-heading h3 { margin: 0; }
+    .carousel-heading p { margin: 6px 0 0; }
+    .carousel-heading .icon-button { flex: 0 0 auto; margin: 0; }
+    #addCarouselAssetForm { background: #151d27; border: 1px solid #334154; border-radius: 8px; margin: 12px 0; padding: 12px; }
+    #addCarouselAssetForm[hidden] { display: none; }
+    #addCarouselAssetForm label { display: grid; gap: 6px; }
+    #addCarouselAssetForm select, #addCarouselAssetForm input { width: 100%; }
+    .carousel-form-actions { display: flex; gap: 8px; }
+    .carousel-form-actions button { margin: 0; }
+    .carousel-table-scroll { margin-top: 8px; overflow-x: auto; }
+    #carouselSequence { border-collapse: collapse; min-width: 560px; text-align: left; width: 100%; }
+    #carouselSequence th, #carouselSequence td { border-bottom: 1px solid #334154; padding: 9px 6px; vertical-align: middle; }
+    #carouselSequence th { color: #adc1d5; font-size: 0.85em; }
+    #carouselSequence .carousel-row-toggle { background: transparent; border: 0; margin: 0; padding: 4px; text-align: left; width: 100%; }
+    #carouselSequence .carousel-row-toggle::before { content: "▸"; display: inline-block; margin-right: 8px; }
+    #carouselSequence .carousel-row-toggle[aria-expanded="true"]::before { content: "▾"; }
+    .carousel-row-subtitle { color: #adc1d5; display: block; font-size: 0.85em; overflow-wrap: anywhere; padding-left: 19px; }
+    .carousel-row-actions { display: flex; gap: 4px; }
+    .carousel-row-actions button { margin: 0; }
+    .carousel-row-actions .remove-carousel-item { background: #8a3c36; }
+    .carousel-item-editor { background: #151d27; padding: 12px; }
+    .carousel-item-editor label { display: grid; gap: 6px; margin: 0 0 10px; }
+    .carousel-item-editor select, .carousel-item-editor input { width: 100%; }
+    .carousel-empty { color: #adc1d5; text-align: center; }
+    .camera-heading { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+    .camera-heading h2 { margin: 0; }
+    .camera-title { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
+    .camera-title button, .camera-heading > button { margin: 0; }
+    #enableRemoteAudio[aria-pressed="true"] { background: #366646; }
+    .scene-carousel { display: flex; gap: 10px; overflow-x: auto; padding: 8px 2px 12px; scroll-snap-type: x mandatory; }
+    .scene-card { background: #151d27; border: 2px solid #334154; border-radius: 9px; color: inherit; flex: 0 0 150px; margin: 0; padding: 7px; scroll-snap-align: start; text-align: left; }
+    .scene-card:hover { background: #26384d; }
+    .scene-card[aria-pressed="true"] { border-color: #ffd18b; box-shadow: 0 0 0 2px rgb(255 209 139 / 20%); }
+    .scene-card img, .scene-card-preview { aspect-ratio: 16 / 9; background: #080b0f; border-radius: 5px; display: block; object-fit: cover; width: 100%; }
+    .scene-card-preview { align-items: center; color: #ffd18b; display: flex; font-size: 1.5rem; justify-content: center; }
+    .scene-card-progress { display: block; margin-top: 8px; width: 100%; }
+    .scene-card-time { color: #adc1d5; display: block; font-size: 0.8em; font-variant-numeric: tabular-nums; text-align: right; }
+    .scene-card-name { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+    .scene-card-type { color: #adc1d5; display: block; font-size: 0.85em; }
     #clockSection { grid-area: clock; }
-    #storySection { grid-area: story; }
     #cameraSection { grid-area: camera; }
     #mediaSection { grid-area: media; }
     #hintsSection { grid-area: hints; }
@@ -106,7 +149,6 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
           "clock"
-          "story"
           "camera"
           "media"
           "hints";
@@ -133,7 +175,7 @@
         <button id="clockPause" class="icon-button" type="button" data-action="pause" aria-label="Pause timer" title="Pause timer" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
         </button>
-        <button id="clockStop" class="icon-button" type="button" data-action="reset" aria-label="Reset timer" title="Reset timer" disabled>
+        <button id="clockReset" class="icon-button" type="button" data-action="reset" aria-label="Reset game" title="Reset game" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"></path></svg>
         </button>
       </div>
@@ -144,45 +186,64 @@
         <button>Set duration</button>
       </form>
     </section>
-    <section id="storySection" aria-labelledby="storyHeading">
-      <h2 id="storyHeading">Story &amp; room scenes</h2>
+    <dialog id="storySceneDialog" aria-labelledby="storyHeading">
+      <section id="storySection" aria-labelledby="storyHeading">
+      <div class="dialog-heading">
+        <h2 id="storyHeading">Story &amp; room setup</h2>
+        <button id="closeStorySetup" type="button">Close</button>
+      </div>
       <div class="story-settings">
-        <h3>Story videos</h3>
-        <label>Intro video
+        <h3>Story moments</h3>
+        <label>Intro video/image
           <select id="introVideo"></select>
         </label>
-        <button id="playIntro" type="button" disabled>Play intro</button>
-        <label>Successful completion video
+        <label>Successful completion video/image
           <select id="successVideo"></select>
         </label>
-        <button id="playSuccess" type="button" disabled>Finish: success</button>
-        <label>Failure video
+        <label>Failure video/image
           <select id="failureVideo"></select>
         </label>
-        <button id="playFailure" type="button" disabled>Finish: failure</button>
-        <p class="field-status">Intro does not start the timer. Choosing an ending stops it; timer expiry does not automatically choose an ending.</p>
+        <p class="field-status">These assignments also appear in the carousel below. Choosing a success or failure ending there stops the timer; intro playback does not start it. Timer expiry does not choose an ending.</p>
       </div>
       <div class="story-settings">
-        <h3>Room scene</h3>
-        <label>Saved scene
-          <select id="scenePreset"></select>
-        </label>
-        <div class="story-actions">
-          <button id="applyScene" type="button" disabled>Apply scene</button>
-          <button id="deleteScene" type="button" disabled>Delete scene</button>
+        <div class="carousel-heading">
+          <div>
+            <h3>Room scenes &amp; carousel order</h3>
+            <p class="field-status">Select a row to edit its name or asset. Use the arrows to arrange the carousel.</p>
+          </div>
+          <button id="addCarouselAsset" class="icon-button" type="button" aria-label="Add a room scene or video" title="Add a room scene or video">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path></svg>
+          </button>
+        </div>
+        <form id="addCarouselAssetForm" hidden>
+          <label>Asset type
+            <select id="carouselAssetType">
+              <option value="image">Room scene image</option>
+              <option value="video">Video</option>
+            </select>
+          </label>
+          <label>Asset file
+            <select id="carouselAssetFile" required></select>
+          </label>
+          <label>Carousel name
+            <input id="carouselAssetName" maxlength="80" required>
+          </label>
+          <div class="carousel-form-actions">
+            <button type="submit">Add to carousel</button>
+            <button id="cancelAddCarouselAsset" type="button">Cancel</button>
+          </div>
+        </form>
+        <div class="carousel-table-scroll">
+          <table id="carouselSequence" aria-label="Room scenes and carousel order">
+            <thead><tr><th scope="col">Asset</th><th scope="col">Type</th><th scope="col">Order</th><th scope="col">Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
         </div>
         <p id="sceneStatus" class="field-status" aria-live="polite">Using the room's default background.</p>
-        <form id="sceneForm">
-          <label>Scene name
-            <input id="sceneName" maxlength="80" required>
-          </label>
-          <label>Background image
-            <select id="sceneImage" required></select>
-          </label>
-          <button id="saveScene" type="submit">Save scene</button>
-        </form>
+        <label class="inline-label"><input id="autoAdvanceVideos" type="checkbox"> Automatically advance when a video finishes</label>
       </div>
-    </section>
+      </section>
+    </dialog>
     <section id="hintsSection">
       <h2>Hints</h2>
       <section id="hintSettingsPanel" aria-labelledby="hintSettingsHeading">
@@ -290,10 +351,23 @@
       </div>
     </section>
     <section id="cameraSection">
-      <h2>Room camera and microphone</h2>
+      <div class="camera-heading">
+        <div class="camera-title">
+          <h2>Room camera and microphone</h2>
+          <button id="enableRemoteAudio" class="icon-button" type="button" aria-label="Enable remote audio" title="Enable remote audio" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2.1a7 7 0 0 1 0 13.8V21a9 9 0 0 0 0-18z"></path></svg>
+          </button>
+        </div>
+        <button id="openStorySetup" type="button">Story &amp; room setup</button>
+      </div>
       <video id="roomVideo" autoplay playsinline muted></video>
       <p id="streamStatus">Waiting for the room laptop…</p>
-      <button id="enableRemoteAudio" type="button" aria-pressed="false" disabled>Enable remote audio</button>
+      <div aria-labelledby="sceneCarouselHeading">
+        <h3 id="sceneCarouselHeading">Room scenes &amp; story</h3>
+        <div id="sceneCarousel" class="scene-carousel" role="group" aria-label="Room scenes and story videos">
+          <p class="field-status">Loading room scenes…</p>
+        </div>
+      </div>
     </section>
   </main>
   <p id="message" role="status" aria-live="polite"></p>
